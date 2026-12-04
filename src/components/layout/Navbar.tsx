@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Menu, X } from 'lucide-react'
+import { MagneticButton, TRANSITION_BASE, useMotionCapability } from '@/animations'
 import { BrandLogo } from '@/components/brand/BrandLogo'
 import { Button } from '@/components/ui/button'
 import { getAppAuthUrl } from '@/config/env'
@@ -16,6 +17,7 @@ const navLinks = [
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const { prefersReduced } = useMotionCapability()
 
   useEffect(() => {
     if (!mobileOpen) return
@@ -29,9 +31,17 @@ export function Navbar() {
   }, [mobileOpen])
 
   return (
-    <header className="translucent-chrome sticky top-0 z-40 border-b border-border/40">
+    <motion.header
+      initial={prefersReduced ? false : { opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={TRANSITION_BASE}
+      className="translucent-chrome sticky top-0 z-40 border-b border-border/40"
+    >
       <div className="mx-auto flex max-w-[1380px] items-center justify-between px-6 py-4 sm:px-10 lg:px-14">
-        <a href="#" className="flex items-center shrink-0">
+        <a
+          href="#"
+          className="flex shrink-0 items-center transition-transform duration-200 hover:scale-[1.02]"
+        >
           <BrandLogo className="h-8 sm:h-9" />
         </a>
 
@@ -40,7 +50,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-[#4A3342] transition-colors duration-150 hover:text-primary"
+              className="nav-link-animated text-sm font-medium text-[#4A3342] transition-colors duration-150 hover:text-primary focus-visible:text-primary"
             >
               {link.label}
             </a>
@@ -53,11 +63,13 @@ export function Navbar() {
               Entrar
             </Button>
           </a>
-          <a href={getAppAuthUrl('register')}>
-            <Button size="sm" className="h-9 px-6">
-              Criar minha homenagem
-            </Button>
-          </a>
+          <MagneticButton>
+            <a href={getAppAuthUrl('register')}>
+              <Button size="sm" className="h-9 px-6">
+                Criar minha homenagem
+              </Button>
+            </a>
+          </MagneticButton>
         </div>
 
         <button
@@ -87,7 +99,7 @@ export function Navbar() {
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="text-sm font-medium text-foreground"
+                    className="text-sm font-medium text-foreground transition-colors hover:text-primary"
                   >
                     {link.label}
                   </a>
@@ -107,6 +119,6 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   )
 }
