@@ -98,11 +98,11 @@ export function PhoneCoverflowCarousel({
       return { x: dir * 212, scale: 0.8, opacity: 0.96, zIndex: 20, interactive: true }
     }
     if (abs === 2) {
-      return { x: dir * 392, scale: 0.68, opacity: 0.86, zIndex: 10, interactive: true }
+      return { x: dir * 384, scale: 0.68, opacity: 0.86, zIndex: 10, interactive: true }
     }
     return {
-      x: dir * 538,
-      scale: 0.56,
+      x: dir * 504,
+      scale: 0.54,
       opacity: isXl ? 0.55 : 0,
       zIndex: 5,
       interactive: isXl,
@@ -165,7 +165,7 @@ export function PhoneCoverflowCarousel({
           type="button"
           onClick={goPrev}
           aria-label="Slide anterior"
-          className="absolute left-0 z-40 hidden size-10 items-center justify-center rounded-full border border-[#EED8E4] bg-white/90 text-[#2F1926] shadow-md backdrop-blur-sm transition-[transform,border-color,color] duration-150 hover:scale-105 hover:border-[#E11D7A]/50 hover:text-[#E11D7A] active:scale-95 sm:flex lg:left-2 cursor-pointer"
+          className="absolute left-0 z-40 hidden size-10 items-center justify-center rounded-full border border-[#EED8E4] bg-white/90 text-[#2F1926] shadow-md backdrop-blur-sm transition-[transform,border-color,color] duration-150 hover:scale-105 hover:border-[#E11D7A]/50 hover:text-[#E11D7A] active:scale-95 sm:flex lg:left-2 xl:-left-6 cursor-pointer"
         >
           <ChevronLeft className="size-5" />
         </button>
@@ -174,7 +174,7 @@ export function PhoneCoverflowCarousel({
           type="button"
           onClick={goNext}
           aria-label="Próximo slide"
-          className="absolute right-0 z-40 hidden size-10 items-center justify-center rounded-full border border-[#EED8E4] bg-white/90 text-[#2F1926] shadow-md backdrop-blur-sm transition-[transform,border-color,color] duration-150 hover:scale-105 hover:border-[#E11D7A]/50 hover:text-[#E11D7A] active:scale-95 sm:flex lg:right-2 cursor-pointer"
+          className="absolute right-0 z-40 hidden size-10 items-center justify-center rounded-full border border-[#EED8E4] bg-white/90 text-[#2F1926] shadow-md backdrop-blur-sm transition-[transform,border-color,color] duration-150 hover:scale-105 hover:border-[#E11D7A]/50 hover:text-[#E11D7A] active:scale-95 sm:flex lg:right-2 xl:-right-6 cursor-pointer"
         >
           <ChevronRight className="size-5" />
         </button>
