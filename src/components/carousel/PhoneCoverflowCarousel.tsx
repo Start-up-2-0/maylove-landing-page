@@ -71,36 +71,37 @@ export function PhoneCoverflowCarousel({
 
   const getSlotStyle = (offset: number) => {
     const abs = Math.abs(offset)
+    const dir = Math.sign(offset)
 
     if (isMobile) {
       if (abs === 0) return { x: 0, scale: 1, opacity: 1, zIndex: 30, interactive: true }
       if (abs === 1) {
-        return { x: offset * 108, scale: 0.74, opacity: 0.92, zIndex: 20, interactive: true }
+        return { x: dir * 108, scale: 0.74, opacity: 0.92, zIndex: 20, interactive: true }
       }
-      return { x: offset * 130, scale: 0.58, opacity: 0, zIndex: 5, interactive: false }
+      return { x: dir * 165, scale: 0.58, opacity: 0, zIndex: 5, interactive: false }
     }
 
     if (isTablet) {
       if (abs === 0) return { x: 0, scale: 1, opacity: 1, zIndex: 30, interactive: true }
       if (abs === 1) {
-        return { x: offset * 188, scale: 0.8, opacity: 0.96, zIndex: 20, interactive: true }
+        return { x: dir * 182, scale: 0.8, opacity: 0.96, zIndex: 20, interactive: true }
       }
       if (abs === 2) {
-        return { x: offset * 330, scale: 0.66, opacity: 0.82, zIndex: 10, interactive: true }
+        return { x: dir * 326, scale: 0.66, opacity: 0.84, zIndex: 10, interactive: true }
       }
-      return { x: offset * 390, scale: 0.54, opacity: 0, zIndex: 5, interactive: false }
+      return { x: dir * 390, scale: 0.54, opacity: 0, zIndex: 5, interactive: false }
     }
 
     // Desktop (>= 1024px)
     if (abs === 0) return { x: 0, scale: 1, opacity: 1, zIndex: 30, interactive: true }
     if (abs === 1) {
-      return { x: offset * 222, scale: 0.8, opacity: 0.96, zIndex: 20, interactive: true }
+      return { x: dir * 212, scale: 0.8, opacity: 0.96, zIndex: 20, interactive: true }
     }
     if (abs === 2) {
-      return { x: offset * 412, scale: 0.68, opacity: 0.86, zIndex: 10, interactive: true }
+      return { x: dir * 392, scale: 0.68, opacity: 0.86, zIndex: 10, interactive: true }
     }
     return {
-      x: offset * 565,
+      x: dir * 538,
       scale: 0.56,
       opacity: isXl ? 0.55 : 0,
       zIndex: 5,
