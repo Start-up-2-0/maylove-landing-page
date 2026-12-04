@@ -136,7 +136,7 @@ export function QuoteSection() {
   }, [canUseHeavyParallax])
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden py-16 sm:py-24 lg:py-28">
+    <section id="sobre" ref={sectionRef} className="relative overflow-hidden py-16 sm:py-24 lg:py-28">
       <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-10 px-6 sm:px-10 md:grid-cols-12 lg:px-14">
         {/* Grupo Esquerdo de Polaroids */}
         <div

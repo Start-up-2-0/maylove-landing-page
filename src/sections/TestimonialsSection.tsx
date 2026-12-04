@@ -41,7 +41,7 @@ export function TestimonialsSection() {
   const [activeDot, setActiveDot] = useState(1)
 
   return (
-    <section className="relative overflow-hidden py-20 sm:py-24 lg:py-28">
+    <section id="depoimentos" className="relative overflow-hidden py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-14">
         <TextReveal
           as="h2"

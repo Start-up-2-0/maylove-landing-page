@@ -143,9 +143,29 @@
   animation: gentle-aura-breathe 9s ease-in-out infinite;
 }
 
+/* Glassmorphism do menu */
+.glass-nav {
+  background-color: rgba(255, 248, 251, 0.62);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 1px 0 rgba(225, 29, 122, 0.06),
+    0 10px 30px -18px rgba(47, 25, 38, 0.22);
+  transition:
+    background-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+section[id] {
+  scroll-margin-top: 76px;
+}
+
 @media (prefers-reduced-transparency: reduce) {
-  .translucent-chrome {
+  .translucent-chrome,
+  .glass-nav {
     background-color: var(--background);
+    -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 }

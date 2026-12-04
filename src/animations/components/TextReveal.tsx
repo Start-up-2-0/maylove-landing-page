@@ -1,6 +1,6 @@
-import type { ElementType } from 'react'
-import { motion } from 'motion/react'
-import { MOTION_STAGGER, MOTION_TIMINGS, VIEWPORT_CONFIG } from '../config/motion-config'
+import { useRef, type ElementType } from 'react'
+import { motion, useInView } from 'motion/react'
+import { MOTION_STAGGER, MOTION_TIMINGS } from '../config/motion-config'
 import { EASE_CINEMATIC } from '../config/transitions'
 import { useMotionCapability } from '../hooks/useReducedMotion'
 
@@ -24,6 +24,11 @@ export function TextReveal({
   immediate = false,
 }: TextRevealProps) {
   const { prefersReduced } = useMotionCapability()
+  const ref = useRef<HTMLElement>(null)
+  // O gatilho observa o contêiner (que nunca é transladado), e não o texto
+  // escondido dentro da máscara, que nunca seria considerado visível.
+  const inView = useInView(ref, { once: true, amount: 0.1 })
+  const visible = immediate || inView
 
   if (prefersReduced) {
     return (
@@ -38,15 +43,13 @@ export function TextReveal({
   }
 
   return (
-    <Tag className={className}>
+    <Tag ref={ref} className={className}>
       {lines.map((line, index) => (
-        <span key={index} className="block overflow-hidden pb-[0.06em]">
+        <span key={index} className="block overflow-hidden pb-[0.08em]">
           <motion.span
             className={lineClassName ?? 'block'}
             initial={{ y: '108%', opacity: 0 }}
-            animate={immediate ? { y: '0%', opacity: 1 } : undefined}
-            whileInView={immediate ? undefined : { y: '0%', opacity: 1 }}
-            viewport={immediate ? undefined : VIEWPORT_CONFIG}
+            animate={visible ? { y: '0%', opacity: 1 } : { y: '108%', opacity: 0 }}
             transition={{
               duration: MOTION_TIMINGS.cinematic,
               delay: delay + index * stagger,

@@ -44,7 +44,7 @@ export function CtaBannerSection() {
   }, [canUseHeavyParallax])
 
   return (
-    <section ref={sectionRef} className="relative pt-4 pb-24 sm:pt-8 sm:pb-28 lg:pb-32">
+    <section id="comecar" ref={sectionRef} className="relative pt-4 pb-24 sm:pt-8 sm:pb-28 lg:pb-32">
       <div className="mx-auto max-w-[1020px] px-6 sm:px-10">
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#1D4ED8] via-[#8B2FC9] to-[#E11D7A] px-6 py-12 text-center text-white shadow-[0_24px_50px_-16px_rgba(29,78,216,0.35)] sm:px-12 sm:py-16">
           {/* Camada de profundidade parallax interna */}

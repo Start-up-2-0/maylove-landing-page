@@ -1,16 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { motion } from 'motion/react'
 import { Heart, Pause, Play, Repeat, Shuffle, SkipBack, SkipForward } from 'lucide-react'
 import {
-  EASE_CINEMATIC,
   FloatingElement,
-  SPRING_PILL,
   StaggerContainer,
   StaggerItem,
   TextReveal,
-  getGsap,
   useMotionCapability,
 } from '@/animations'
+import {
+  PhoneCoverflowCarousel,
+  type CarouselSlide,
+} from '@/components/carousel/PhoneCoverflowCarousel'
 import {
   GlossyHeart,
   HandDrawnHeart,
@@ -19,45 +20,153 @@ import {
 } from '@/components/decorative/BrandDecorations'
 
 export function PersonalizationSection() {
-  const [activeDot, setActiveDot] = useState(0)
   const [isPlayingPreview, setIsPlayingPreview] = useState(false)
-  const fanRef = useRef<HTMLDivElement>(null)
-  const { prefersReduced, canUseHeavyParallax } = useMotionCapability()
+  const { prefersReduced } = useMotionCapability()
 
-  useEffect(() => {
-    if (!canUseHeavyParallax || !fanRef.current) return
-
-    const { gsap } = getGsap()
-    const ctx = gsap.context(() => {
-      const phones = fanRef.current?.querySelectorAll('[data-phone-slot]')
-      if (!phones || phones.length === 0) return
-
-      gsap.fromTo(
-        phones,
-        { opacity: 0, y: 34, scale: 0.94 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.85,
-          stagger: { each: 0.08, from: 'center' },
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: fanRef.current,
-            start: 'top 82%',
-            once: true,
-          },
-        },
-      )
-    }, fanRef)
-
-    return () => {
-      ctx.revert()
-    }
-  }, [canUseHeavyParallax])
+  const slides: CarouselSlide[] = [
+    {
+      id: 'polaroid-blush',
+      label: 'Álbum Polaroid',
+      render: () => (
+        <div className="flex aspect-[9/17] flex-col items-center justify-between overflow-hidden rounded-[20px] bg-gradient-to-b from-[#FCEFF5] to-[#F9DFEC] p-3 text-center sm:rounded-[27px]">
+          <div className="mx-auto mt-1 h-2 w-12 rounded-full bg-[#1A1217]" />
+          <div className="my-auto w-[86%] -rotate-[4deg] border border-[#EFE6EB] bg-white p-1.5 pb-4 shadow-md">
+            <img
+              src="/images/couple-hero.jpg"
+              alt="Álbum Polaroid do casal"
+              className="aspect-square w-full object-cover"
+            />
+          </div>
+          <p className="mb-1 font-display text-[9.5px] font-semibold text-[#2F1926]">
+            Memórias em Polaroid
+          </p>
+        </div>
+      ),
+    },
+    {
+      id: 'envelope-carta',
+      label: 'Envelope com carta',
+      render: () => (
+        <div className="relative flex aspect-[9/17] flex-col items-center justify-center overflow-hidden rounded-[20px] bg-gradient-to-b from-[#FDE8F2] to-[#FCE0EE] px-3 sm:rounded-[27px]">
+          <div className="mx-auto mt-2 mb-auto h-2 w-12 rounded-full bg-[#1A1217]" />
+          <div className="relative my-auto w-full px-1">
+            <div className="mx-auto -mb-3 w-[78%] rounded-t-md bg-white p-2.5 shadow-xs">
+              <div className="h-1.5 w-12 rounded-full bg-[#EFE0E8]" />
+              <div className="mt-1.5 h-1.5 w-16 rounded-full bg-[#EFE0E8]" />
+              <div className="mt-1.5 h-1.5 w-10 rounded-full bg-[#EFE0E8]" />
+            </div>
+            <div className="relative flex h-16 items-center justify-center rounded-b-lg bg-[#F9BDD7] shadow-sm">
+              <GlossyHeart className="size-5" />
+            </div>
+          </div>
+          <div className="mt-auto mb-3 flex gap-1 text-[#C9A467]">
+            <HandDrawnHeart className="size-4" />
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: 'carta-manuscrita',
+      label: 'Nossa história',
+      render: () => (
+        <div className="flex aspect-[9/17] flex-col justify-between overflow-hidden rounded-[20px] bg-[#FAF6F0] p-3 text-center sm:rounded-[27px]">
+          <div className="mx-auto mt-1 h-2 w-12 rounded-full bg-[#1A1217]" />
+          <div className="aspect-square overflow-hidden rounded-xl border border-[#EDE3DA]">
+            <img src="/images/couple-kiss.jpg" alt="Nossa história" className="size-full object-cover" />
+          </div>
+          <div className="space-y-1 px-1">
+            <p className="font-display text-[10px] font-semibold text-[#2F1926]">
+              Nossa história
+            </p>
+            <p className="text-[8px] leading-tight text-[#7D6472]">
+              Cada instante guardado em palavras e memórias.
+            </p>
+          </div>
+          <Heart className="mx-auto mb-1.5 size-4 fill-[#E11D7A] text-[#E11D7A]" />
+        </div>
+      ),
+    },
+    {
+      id: 'buque-tulipas',
+      label: 'Buquê digital',
+      render: () => (
+        <div className="relative flex aspect-[9/17] flex-col items-center justify-between overflow-hidden rounded-[20px] bg-gradient-to-b from-[#FCE7F3] via-[#F7E8FA] to-[#FCE2EF] sm:rounded-[27px]">
+          <img
+            src="/images/bouquet-tulips.jpg"
+            alt="Buquê de tulipas em envelope rosa"
+            className="absolute inset-0 size-full object-cover object-center"
+          />
+          <div className="relative z-10 mx-auto mt-2.5 h-2.5 w-14 rounded-full bg-[#1A1217]" />
+          <div className="relative z-10 mb-5 rounded-full bg-white/95 px-3.5 py-1.5 text-[10px] font-semibold text-[#2F1926] shadow-md backdrop-blur-xs">
+            Buquê digital
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: 'trilha-dourada',
+      label: 'Trilha escolhida',
+      render: () => (
+        <div className="flex aspect-[9/17] flex-col justify-between overflow-hidden rounded-[20px] bg-gradient-to-b from-[#DFB775] via-[#EBD09E] to-[#DFB977] p-3 text-center sm:rounded-[27px]">
+          <div className="mx-auto mt-1 h-2 w-12 rounded-full bg-[#1A1217]" />
+          <div className="aspect-square overflow-hidden rounded-xl border border-white/60 shadow-xs">
+            <img src="/images/type-amizade.jpg" alt="Trilha escolhida" className="size-full object-cover" />
+          </div>
+          <div className="pb-1">
+            <p className="text-[9.5px] font-semibold text-[#2F1926]">Trilha escolhida</p>
+            <div className="mx-auto mt-2 h-1 w-4/5 rounded-full bg-[#2F1926]/20">
+              <div className="h-full w-1/2 rounded-full bg-[#2F1926]" />
+            </div>
+            <div className="mt-2.5 flex items-center justify-center gap-2.5 text-[#2F1926]">
+              <SkipBack className="size-3.5" />
+              <Pause className="size-4 fill-[#2F1926]" />
+              <SkipForward className="size-3.5" />
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: 'editorial-escuro',
+      label: 'Aniversário editorial',
+      render: () => (
+        <div className="flex aspect-[9/17] flex-col justify-between overflow-hidden rounded-[20px] bg-gradient-to-b from-[#2A1D1B] to-[#3B2A26] p-3 text-center sm:rounded-[27px]">
+          <div className="mx-auto mt-1 h-2 w-12 rounded-full bg-[#1A1217]" />
+          <div className="rounded-xl bg-[#FAF4EF] p-2.5">
+            <div className="aspect-[4/3] overflow-hidden rounded-lg">
+              <img src="/images/couple-hero.jpg" alt="Aniversário editorial" className="size-full object-cover" />
+            </div>
+            <p className="mt-2 font-display text-[9.5px] font-semibold text-[#2F1926]">
+              Aniversário
+            </p>
+            <div className="mx-auto mt-1.5 h-1 w-12 rounded-full bg-[#E5D5CB]" />
+          </div>
+          <div className="mx-auto mb-1.5 h-2.5 w-14 rounded-full border border-white/30" />
+        </div>
+      ),
+    },
+    {
+      id: 'player-minimalista',
+      label: 'Player acústico',
+      render: () => (
+        <div className="flex aspect-[9/17] flex-col justify-between overflow-hidden rounded-[20px] bg-[#5B504E] p-3 text-center text-white sm:rounded-[27px]">
+          <div className="mx-auto mt-1 h-2 w-12 rounded-full bg-[#1A1217]" />
+          <div className="aspect-square overflow-hidden rounded-xl border border-white/20">
+            <img src="/images/avatar-2.jpg" alt="Player acústico" className="size-full object-cover" />
+          </div>
+          <div className="space-y-1">
+            <p className="font-display text-[9.5px] font-semibold">Voz e violão</p>
+            <div className="mx-auto flex size-7 items-center justify-center rounded-full bg-white/15">
+              <Play className="size-3.5 fill-white" />
+            </div>
+          </div>
+        </div>
+      ),
+    },
+  ]
 
   return (
-    <section className="relative overflow-hidden py-20 sm:py-24 lg:py-28">
+    <section id="experiencias" className="relative overflow-hidden py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
         <TextReveal
           as="h2"
@@ -65,195 +174,13 @@ export function PersonalizationSection() {
           className="text-center font-display text-3xl font-bold text-[#2F1926] sm:text-4xl lg:text-[2.5rem]"
         />
 
-        {/* Vitrine horizontal de smartphones (com iPhone central em destaque) */}
-        <div
-          ref={fanRef}
-          className="mt-14 flex items-center justify-center gap-2.5 sm:gap-5 lg:gap-7"
-        >
-          {/* Card lateral esquerdo suavizado (desktop) */}
-          <div
-            data-phone-slot="0"
-            className="hidden w-[112px] shrink-0 overflow-hidden rounded-[22px] border border-[#EFE2EA] bg-[#FCEFF5] p-2 opacity-55 shadow-sm transition-transform duration-300 hover:-translate-y-1 xl:block"
-          >
-            <div className="aspect-[9/16] overflow-hidden rounded-[16px] bg-white p-1.5">
-              <div className="mt-4 rotate-[-4deg] border border-[#EFE6EB] bg-white p-1 pb-3 shadow-xs">
-                <img
-                  src="/images/couple-hero.jpg"
-                  alt=""
-                  className="aspect-square w-full object-cover"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Phone 2: Envelope com carta aberta */}
-          <div
-            data-phone-slot="1"
-            onClick={() => setActiveDot(1)}
-            className={`hidden w-[144px] shrink-0 cursor-pointer rounded-[26px] border-[4px] border-[#1A1217] bg-[#1A1217] p-1 shadow-xl transition-transform duration-300 hover:-translate-y-1.5 md:block lg:w-[158px] ${
-              activeDot === 1 ? 'ring-2 ring-[#E11D7A]/60 ring-offset-2' : ''
-            }`}
-          >
-            <div className="relative flex aspect-[9/17] flex-col items-center justify-center overflow-hidden rounded-[20px] bg-gradient-to-b from-[#FDE8F2] to-[#FCE0EE] px-2.5">
-              <div className="mx-auto mb-auto mt-1.5 h-2 w-10 rounded-full bg-[#1A1217]" />
-              <div className="relative my-auto w-full">
-                <div className="mx-auto mb-[-10px] w-[76%] rounded-t-md bg-white p-2 shadow-xs">
-                  <div className="h-1 w-10 rounded-full bg-[#EFE0E8]" />
-                  <div className="mt-1 h-1 w-12 rounded-full bg-[#EFE0E8]" />
-                  <div className="mt-1 h-1 w-8 rounded-full bg-[#EFE0E8]" />
-                </div>
-                <div className="relative flex h-14 items-center justify-center rounded-b-lg bg-[#F9BDD7] shadow-sm">
-                  <GlossyHeart className="size-4" />
-                </div>
-              </div>
-              <div className="mt-auto mb-2 flex gap-1 text-[#C9A467]">
-                <HandDrawnHeart className="size-3.5" />
-              </div>
-            </div>
-          </div>
-
-          {/* Phone 3: Foto casal + Carta manuscrita */}
-          <div
-            data-phone-slot="2"
-            onClick={() => setActiveDot(2)}
-            className={`w-[96px] shrink-0 cursor-pointer rounded-[20px] border-[3px] border-[#1A1217] bg-[#1A1217] p-0.5 shadow-xl transition-transform duration-300 hover:-translate-y-1.5 sm:w-[156px] sm:rounded-[28px] sm:border-[4px] sm:p-1 lg:w-[170px] ${
-              activeDot === 2 ? 'ring-2 ring-[#E11D7A]/60 ring-offset-2' : ''
-            }`}
-          >
-            <div className="flex aspect-[9/17] flex-col justify-between overflow-hidden rounded-[18px] bg-[#FAF6F0] p-2.5 text-center sm:rounded-[22px]">
-              <div className="mx-auto h-2 w-10 rounded-full bg-[#1A1217]" />
-              <div className="aspect-square overflow-hidden rounded-xl border border-[#EDE3DA]">
-                <img src="/images/couple-kiss.jpg" alt="" className="size-full object-cover" />
-              </div>
-              <div className="space-y-1 px-1">
-                <p className="font-display text-[9px] font-semibold text-[#2F1926]">
-                  Nossa história
-                </p>
-                <p className="text-[7.5px] leading-tight text-[#7D6472]">
-                  Cada instante guardado em palavras e memórias.
-                </p>
-              </div>
-              <Heart className="mx-auto mb-1 size-3.5 fill-[#E11D7A] text-[#E11D7A]" />
-            </div>
-          </div>
-
-          {/* Phone 4 (Destaque Central): Buquê de Tulipas + Pill "Buquê digital" */}
-          <motion.div
-            data-phone-slot="3"
-            whileHover={prefersReduced ? undefined : { y: -6, scale: 1.02 }}
-            transition={{ duration: 0.3, ease: EASE_CINEMATIC }}
-            onClick={() => setActiveDot(0)}
-            className={`relative z-20 w-[144px] shrink-0 cursor-pointer rounded-[26px] border-[4px] border-[#1A1217] bg-[#1A1217] p-1 shadow-[0_28px_60px_-14px_rgba(47,25,38,0.42)] sm:w-[205px] sm:rounded-[34px] sm:border-[5px] lg:w-[222px] ${
-              activeDot === 0 ? 'ring-2 ring-[#E11D7A]/40 ring-offset-2' : ''
-            }`}
-          >
-            <div className="relative flex aspect-[9/17] flex-col items-center justify-between overflow-hidden rounded-[23px] bg-gradient-to-b from-[#FCE7F3] via-[#F7E8FA] to-[#FCE2EF] sm:rounded-[27px]">
-              <img
-                src="/images/bouquet-tulips.jpg"
-                alt="Buquê de tulipas em envelope rosa"
-                className="absolute inset-0 size-full object-cover object-center transition-transform duration-500 hover:scale-105"
-              />
-              <div className="relative z-10 mx-auto mt-2 h-2.5 w-14 rounded-full bg-[#1A1217]" />
-              <div className="relative z-10 mb-5 rounded-full bg-white/95 px-3.5 py-1.5 text-[10px] font-semibold text-[#2F1926] shadow-md backdrop-blur-xs">
-                Buquê digital
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Phone 5: Tema Dourado com Player Musical */}
-          <div
-            data-phone-slot="4"
-            onClick={() => setActiveDot(3)}
-            className={`w-[96px] shrink-0 cursor-pointer rounded-[20px] border-[3px] border-[#1A1217] bg-[#1A1217] p-0.5 shadow-xl transition-transform duration-300 hover:-translate-y-1.5 sm:w-[156px] sm:rounded-[28px] sm:border-[4px] sm:p-1 lg:w-[170px] ${
-              activeDot === 3 ? 'ring-2 ring-[#E11D7A]/60 ring-offset-2' : ''
-            }`}
-          >
-            <div className="flex aspect-[9/17] flex-col justify-between overflow-hidden rounded-[18px] bg-gradient-to-b from-[#DFB775] via-[#EBD09E] to-[#DFB977] p-2.5 text-center sm:rounded-[22px]">
-              <div className="mx-auto h-2 w-10 rounded-full bg-[#1A1217]" />
-              <div className="aspect-square overflow-hidden rounded-xl border border-white/60 shadow-xs">
-                <img src="/images/type-amizade.jpg" alt="" className="size-full object-cover" />
-              </div>
-              <div>
-                <p className="text-[8.5px] font-semibold text-[#2F1926]">Trilha escolhida</p>
-                <div className="mx-auto mt-1.5 h-1 w-4/5 rounded-full bg-[#2F1926]/20">
-                  <div className="h-full w-1/2 rounded-full bg-[#2F1926]" />
-                </div>
-                <div className="mt-2 flex items-center justify-center gap-2 text-[#2F1926]">
-                  <SkipBack className="size-3" />
-                  <Pause className="size-3.5 fill-[#2F1926]" />
-                  <SkipForward className="size-3" />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Phone 6: Tema Editorial Escuro */}
-          <div
-            data-phone-slot="5"
-            onClick={() => setActiveDot(4)}
-            className={`hidden w-[144px] shrink-0 cursor-pointer rounded-[26px] border-[4px] border-[#1A1217] bg-[#1A1217] p-1 shadow-xl transition-transform duration-300 hover:-translate-y-1.5 md:block lg:w-[158px] ${
-              activeDot === 4 ? 'ring-2 ring-[#E11D7A]/60 ring-offset-2' : ''
-            }`}
-          >
-            <div className="flex aspect-[9/17] flex-col justify-between overflow-hidden rounded-[20px] bg-gradient-to-b from-[#2A1D1B] to-[#3B2A26] p-2.5 text-center">
-              <div className="mx-auto h-2 w-10 rounded-full bg-[#1A1217]" />
-              <div className="rounded-xl bg-[#FAF4EF] p-2">
-                <div className="aspect-[4/3] overflow-hidden rounded-lg">
-                  <img src="/images/couple-hero.jpg" alt="" className="size-full object-cover" />
-                </div>
-                <p className="mt-1.5 font-display text-[8px] font-semibold text-[#2F1926]">
-                  Aniversário
-                </p>
-                <div className="mx-auto mt-1 h-1 w-10 rounded-full bg-[#E5D5CB]" />
-              </div>
-              <div className="mx-auto mb-1 h-2.5 w-12 rounded-full border border-white/30" />
-            </div>
-          </div>
-
-          {/* Card lateral direito suavizado (desktop) */}
-          <div
-            data-phone-slot="6"
-            className="hidden w-[112px] shrink-0 overflow-hidden rounded-[22px] border border-[#EFE2EA] bg-[#665A58] p-2 opacity-50 shadow-sm transition-transform duration-300 hover:-translate-y-1 xl:block"
-          >
-            <div className="flex aspect-[9/16] flex-col justify-between rounded-[16px] bg-[#5B504E] p-2 text-center text-white">
-              <div className="mt-2 aspect-square overflow-hidden rounded-lg">
-                <img src="/images/avatar-2.jpg" alt="" className="size-full object-cover" />
-              </div>
-              <div className="mb-2 flex justify-center">
-                <Play className="size-4 fill-white" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Dots de paginação animados */}
-        <div className="mt-9 flex items-center justify-center gap-2.5" role="tablist" aria-label="Páginas de experiência">
-          {[0, 1, 2, 3, 4].map((dot) => {
-            const isSelected = activeDot === dot
-            return (
-              <button
-                key={dot}
-                type="button"
-                onClick={() => setActiveDot(dot)}
-                aria-label={`Visualizar estilo ${dot + 1}`}
-                className="relative flex size-4 items-center justify-center cursor-pointer"
-              >
-                <span
-                  className={`block size-2 rounded-full transition-colors ${
-                    isSelected ? 'bg-[#E11D7A]' : 'bg-[#DCC7D2] hover:bg-[#C39EB1]'
-                  }`}
-                />
-                {isSelected && (
-                  <motion.span
-                    layoutId="personalization-dot-ring"
-                    transition={SPRING_PILL}
-                    className="absolute inset-0 rounded-full border border-[#E11D7A]/45"
-                  />
-                )}
-              </button>
-            )
-          })}
-        </div>
+        {/* Carrossel Coverflow interativo de experiências */}
+        <PhoneCoverflowCarousel
+          slides={slides}
+          initialIndex={3}
+          ariaLabel="Carrossel de experiências e personalização"
+          dotLayoutId="personalization-dot-ring"
+        />
 
         {/* Faixa de transição com 3 tiles rosa (Álbum, Envelope, Player + Buquê) */}
         <div className="relative mx-auto mt-20 max-w-[1140px] pt-6">

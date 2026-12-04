@@ -75,8 +75,7 @@ export function HeroSection() {
   }, [canUseHeavyParallax])
 
   return (
-    <section
-      ref={sectionRef}
+    <section id="inicio" ref={sectionRef}
       className="relative overflow-hidden pt-16 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32"
     >
       <div className="mx-auto grid max-w-[1380px] items-center gap-14 px-6 sm:px-10 lg:grid-cols-12 lg:gap-12 lg:px-14">

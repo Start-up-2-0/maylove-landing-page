@@ -41,7 +41,7 @@ const differentials = [
 
 export function DifferentialsSection() {
   return (
-    <section className="relative py-20 sm:py-24 lg:py-28">
+    <section id="diferenciais" className="relative py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-[1260px] px-6 sm:px-10 lg:px-14">
         <TextReveal
           as="h2"
