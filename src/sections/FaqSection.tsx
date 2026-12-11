@@ -34,7 +34,7 @@ const faqs = [
   {
     question: 'Quais formas de pagamento estão disponíveis?',
     answer:
-      'Os pagamentos avulsos e assinaturas são processados via Mercado Pago com confirmação rápida para liberar sua publicação na hora.',
+      'Os pagamentos avulsos e assinaturas são processados via AbacatePay exclusivamente por PIX, com confirmação rápida para liberar sua publicação.',
   },
 ]
 
